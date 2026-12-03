@@ -70,11 +70,12 @@ jobs:
             asset: jme-macos-arm64-15.tar.gz
             stage: macos-arm64-15
 
-          # ── macOS 14 / Apple Silicon (older) ───────────────────────────
-          - runner: macos-14
+          # ── macOS 14 deployment target, built on macos-15 (macos-14 retired) ──
+          - runner: macos-15
             triplet: arm64-osx-dynamic
             asset: jme-macos-arm64-14.tar.gz
             stage: macos-arm64-14
+            osx_target: "14.0"
 
           # ── Windows 2022 ────────────────────────────────────────────────
           - runner: windows-2022
@@ -116,6 +117,11 @@ jobs:
       - name: Install CALCEPH
         shell: pwsh
         run: |
+          $osxTarget = '${{ matrix.osx_target || '' }}'
+          if ($osxTarget) {
+              $env:VCPKG_OSX_DEPLOYMENT_TARGET = $osxTarget
+              $env:MACOSX_DEPLOYMENT_TARGET = $osxTarget
+          }
           & $env:VCPKG_EXE install "calceph:${{ matrix.triplet }}"
 
       - name: Build JME with CALCEPH
@@ -128,6 +134,11 @@ jobs:
           } elseif ($IsMacOS) {
               $rpathArgs += '-DCMAKE_BUILD_RPATH=@loader_path'
               $rpathArgs += '-DCMAKE_INSTALL_RPATH=@loader_path'
+              $osxTarget = '${{ matrix.osx_target || '' }}'
+              if ($osxTarget) {
+                  $env:MACOSX_DEPLOYMENT_TARGET = $osxTarget
+                  $rpathArgs += "-DCMAKE_OSX_DEPLOYMENT_TARGET=$osxTarget"
+              }
           }
 
           cmake -S native -B native/build `
@@ -229,7 +240,7 @@ jobs:
           |---|---|---|
           | `jme-macos-x64-15.tar.gz` | macos-15-intel | macOS 15, x86_64 (Intel) |
           | `jme-macos-arm64-15.tar.gz` | macos-15 | macOS 15, Apple Silicon |
-          | `jme-macos-arm64-14.tar.gz` | macos-14 | macOS 14, Apple Silicon |
+          | `jme-macos-arm64-14.tar.gz` | macos-15 | Apple Silicon, deployment target macOS 14 |
 
           ## Windows
 

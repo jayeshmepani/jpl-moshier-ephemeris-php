@@ -21,9 +21,9 @@ PHP setup, the Laravel provider, and the shared function list are in the native 
 - No hidden rounding, output reshaping, or dropped status/error buffers
 - Incomplete native behavior should return `JME_ERR` from the C library rather than pretending to provide production ephemeris output
 
-## JME 2.0.1
+## JME 2.0.2
 
-`JME_VERSION` is `2.0.1`.
+`JME_VERSION` is `2.0.2`.
 
 ## JME 2.0.0 upgrade note
 

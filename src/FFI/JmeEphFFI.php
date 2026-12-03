@@ -55,7 +55,7 @@ use RuntimeException;
 class JmeEphFFI
 {
     public const JME_JME_H = 1;
-    public const JME_VERSION = '2.0.1';
+    public const JME_VERSION = '2.0.2';
     public const JME_AU_KM = 149597870.7;
     public const JME_SPEED_OF_LIGHT_KM_PER_SEC = 299792.458;
     public const JME_SECONDS_PER_DAY = 86400.0;

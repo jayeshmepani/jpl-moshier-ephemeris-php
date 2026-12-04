@@ -89,6 +89,7 @@
  * @method int jme_houses_ex2(float $jd_ut, int $flags, float $geo_lat, float $geo_lon, int $house_system, \FFI\CData|null $cusps, \FFI\CData|null $ascmc, \FFI\CData|null $cusps_speed, \FFI\CData|null $ascmc_speed)
  * @method int jme_houses_gauquelin(float $jd_ut, int $flags, float $geo_lat, float $geo_lon, \FFI\CData|null $cusps, \FFI\CData|null $ascmc, string|\FFI\CData|null $error)
  * @method int jme_houses_gauquelin_armc(float $armc, float $geo_lat, float $eps, \FFI\CData|null $cusps, \FFI\CData|null $ascmc, string|\FFI\CData|null $error)
+ * @method int jme_houses_gauquelin_ex2(float $jd_ut, int $flags, float $geo_lat, float $geo_lon, \FFI\CData|null $cusps, \FFI\CData|null $ascmc, \FFI\CData|null $cusps_speed, \FFI\CData|null $ascmc_speed, string|\FFI\CData|null $error)
  * @method float jme_jd_add_seconds(float $jd, float $seconds)
  * @method float jme_jd_difference_seconds(float $jd_end, float $jd_start)
  * @method void jme_jd_to_utc(float $jd, int $calendar, \FFI\CData|null $year, \FFI\CData|null $month, \FFI\CData|null $day, \FFI\CData|null $hour, \FFI\CData|null $minute, \FFI\CData|null $second)
